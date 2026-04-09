@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Domine, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const domine = Domine({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-display",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-body",
+});
 
 export const metadata: Metadata = {
   title: "Garcia's Gardening Service | Fresno, CA",
@@ -25,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${domine.variable} ${sourceSans.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -69,7 +79,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={inter.className}>{children}</body>
+      <body style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}>{children}</body>
     </html>
   );
 }
